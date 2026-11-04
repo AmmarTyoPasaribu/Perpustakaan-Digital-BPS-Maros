@@ -28,9 +28,14 @@ Database: jalankan isi [supabase/schema.sql](supabase/schema.sql) di Supabase â†
 | `upload-covers.mjs` | Buat thumbnail WebP dan unggah ke Supabase Storage. |
 | `import-supabase.mjs` | Impor metadata ke tabel `publications` (`--dry` untuk uji). |
 | `fix-regions.mjs` | Rapikan nama wilayah/kecamatan. |
-| `set-b2-cors.mjs` | Atur CORS bucket Backblaze. |
+| `set-b2-cors.mjs` | Atur CORS bucket Backblaze (`node --env-file=.env.local scripts/set-b2-cors.mjs https://alamat-situs,http://localhost:3000`). |
+| `make-qr.mjs` | Buat QR code dan poster A4 siap cetak di `docs/qr/` (alamat situs sebagai argumen, `?src=qr` ditambahkan otomatis). |
 
 Jalankan dengan `node --env-file=.env.local scripts/<nama>.mjs`.
+
+## Situs & QR code
+Situs produksi: https://perpustakaan-digital-bps-maros.vercel.app
+Materi cetak QR ada di [docs/qr/](docs/qr/): `poster-a4.pdf`, `poster-a4.png`, `qr-perpustakaan.svg/png`.
 
 ## Catatan penting
 - **Kuota gratis Backblaze** dibatasi per hari (unduhan dan transaksi Class B). Jangan menjalankan skrip yang memeriksa banyak
