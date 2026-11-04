@@ -1,0 +1,16 @@
+# dependensi & hasil build
+node_modules
+.next
+next-env.d.ts
+*.tsbuildinfo
+.venv-pdf
+
+# rahasia
+.env*
+!.env.example
+
+# data hasil scraping (PDF 1,4 GB, cover, tautan bertoken BPS, log): dibuat ulang lewat skrip di scripts/
+data/
+
+# disalin otomatis dari pdfjs-dist saat npm install (scripts/copy-pdf-worker.mjs)
+public/pdf.worker.min.mjs
