@@ -37,6 +37,12 @@ Jalankan dengan `node --env-file=.env.local scripts/<nama>.mjs`.
 Situs produksi: https://perpustakaan-digital-bps-maros.vercel.app
 Materi cetak QR ada di [docs/qr/](docs/qr/): `poster-a4.pdf`, `poster-a4.png`, `qr-perpustakaan.svg/png`.
 
+## Jika situs error 500 / data kosong
+Penyebab paling mungkin: **proyek Supabase gratis dijeda otomatis** setelah 7 hari tanpa aktivitas (alamat `*.supabase.co` tidak lagi
+ditemukan). Pulihkan: dashboard Supabase → pilih proyek → **Restore project** (data tetap utuh, bisa dipulihkan dalam 90 hari).
+Pencegahan: `vercel.json` menjadwalkan `GET /api/health` tiap hari (Vercel Cron) yang membaca database. Cek manual: buka
+`/api/health` (harus `{"ok":true}`) atau jalankan `node --env-file=.env.local scripts/check-b2.mjs` untuk menguji Backblaze.
+
 ## Catatan penting
 - **Kuota gratis Backblaze** dibatasi per hari (unduhan dan transaksi Class B). Jangan menjalankan skrip yang memeriksa banyak
   file berulang kali. Cover sengaja dilayani dari Supabase Storage, bukan Backblaze.
